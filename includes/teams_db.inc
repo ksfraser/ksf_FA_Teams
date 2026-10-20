@@ -16,7 +16,7 @@ function get_team(int $id): ?array
 {
     global $db;
     $sql = "SELECT t.*, m.name as manager_name FROM " . TB_PREF . "teams t
-        LEFT JOIN " . TB_PREF . "hr_employees m ON t.manager_id = m.id WHERE t.id = " . $id;
+        LEFT JOIN " . TB_PREF . "ksf_teams_employees m ON t.manager_id = m.id WHERE t.id = " . $id;
     $result = $db->query($sql);
     if ($result && $db->num_rows($result) > 0) {
         return $db->fetch($result);
@@ -61,7 +61,7 @@ function get_team_members(int $team_id): ?object
 {
     global $db;
     $sql = "SELECT tm.*, e.name as employee_name, e.department FROM " . TB_PREF . "team_members tm
-        LEFT JOIN " . TB_PREF . "hr_employees e ON tm.employee_id = e.id
+        LEFT JOIN " . TB_PREF . "ksf_teams_employees e ON tm.employee_id = e.id
         WHERE tm.team_id = " . $team_id . " ORDER BY tm.role, e.name";
     return $db->query($sql);
 }
