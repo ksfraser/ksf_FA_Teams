@@ -1,5 +1,7 @@
 # UAT-APPROVAL-001 - Approval Chain UAT Plan
 
+@BABOK Related: UAT-APPROVAL-001, UC-TEAMS-001, BR-APPROVAL-001, FR-APPROVAL-001-001
+
 ## User Acceptance Testing
 
 **Module**: Teams
@@ -69,3 +71,9 @@
 | System Admin | | | |
 | Manager | | | |
 | Employee | | | |
+
+## Relationships
+
+**Parent:** `ksf_FA_Teams/ProjectDcs/UC-TEAMS-001-approval-chain.md`
+**Requirements covered:** BR-APPROVAL-001, FR-APPROVAL-001-001
+**Tests:** _none_

@@ -115,3 +115,8 @@ $result = hook_invoke_first('orgchart_get_department_head', [
 
 - FR-APPROVAL-001-002: Delegation rules
 - FR-APPROVAL-001-003: Notification hooks
+
+## Relationships
+
+**Use Cases:** `ksf_FA_Teams/ProjectDcs/UC-TEAMS-001-approval-chain.md`
+**Tests:** UAT-APPROVAL-001

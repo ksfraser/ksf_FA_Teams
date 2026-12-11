@@ -188,3 +188,8 @@ $result = hook_invoke_first('orgchart_get_department_head', [
 - ksf_FA_TravelExpense (expense approval)
 - ksf_FA_Timesheets (timesheet approval)
 - ksf_FA_EmailManager (notifications)
+
+## Relationships
+
+**Use Cases:** `ksf_FA_Teams/ProjectDcs/UC-TEAMS-001-approval-chain.md`
+**Tests:** UAT-APPROVAL-001
