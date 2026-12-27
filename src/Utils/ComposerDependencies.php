@@ -56,7 +56,14 @@ if (!defined($ksfModuleComposerDepsSentinel) && !$ksfModuleComposerDepsWasDeclar
             chdir($cwd);
 
             if ($returnCode !== 0) {
-                error_log('KSF Module: composer install failed: ' . implode("\n", $output));
+                if (function_exists('hook_invoke_all')) {
+                    hook_invoke_all('ksf_log', [
+                        'module' => 'ksf_FA_Teams',
+                        'level' => 'error',
+                        'message' => 'composer install failed',
+                        'context' => ['output' => implode("\n", $output)],
+                    ]);
+                }
             }
 
             return file_exists($autoloadPath);

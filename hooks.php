@@ -133,12 +133,24 @@ class hooks_ksf_FA_Teams extends hooks {
             chdir($module_dir);
             $output = [];
             $return_code = 0;
-            exec('composer install --no-interaction --prefer-dist 2>&1', $output, $return_code);
+            exec('composer install --no-dev --no-interaction --prefer-dist 2>&1', $output, $return_code);
             if ($return_code !== 0) {
-                error_log('KSF Teams: composer install failed: ' . implode("\n", $output));
+                if (function_exists('hook_invoke_all')) {
+                    hook_invoke_all('ksf_log', [
+                        'module' => $this->module_name,
+                        'level' => 'error',
+                        'message' => 'KSF Teams: composer install failed: ' . implode("\n", $output),
+                    ]);
+                }
             }
         } catch (\Exception $e) {
-            error_log('KSF Teams: composer install exception: ' . $e->getMessage());
+            if (function_exists('hook_invoke_all')) {
+                hook_invoke_all('ksf_log', [
+                    'module' => $this->module_name,
+                    'level' => 'error',
+                    'message' => 'KSF Teams: composer install exception: ' . $e->getMessage(),
+                ]);
+            }
         }
     }
 
